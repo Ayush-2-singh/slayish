@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Nazish 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel+Decorative:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose: #e8a0bf;
+    --deep-rose: #c2185b;
+    --blush: #fce4ec;
+    --gold: #f4c97f;
+    --deep-gold: #c9972b;
+    --ivory: #fff9f5;
+    --dark: #1a0a10;
+    --soft: #7d3954;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--ivory);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: screen;
+  }
+  .cursor-trail {
+    position: fixed;
+    width: 28px; height: 28px;
+    border: 1px solid rgba(244,201,127,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.25s ease;
+  }
+
+  /* CANVAS */
+  #canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============ HERO ============ */
+  #hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 60%, #3d0a22 0%, #1a0a10 60%, #0d0408 100%);
+    z-index: 0;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,24,91,0.18) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-glow 4s ease-in-out infinite;
+    z-index: 1;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+    50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.4; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+  }
+
+  .eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    font-size: 0.75rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.8rem, 8vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ivory);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.6s forwards;
+  }
+
+  .hero-title span {
+    display: block;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--rose) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 200%;
+    animation: shimmer 4s ease infinite 1.5s;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .hero-subtitle {
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: var(--rose);
+    margin-top: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+    font-weight: 300;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 2s forwards;
+    z-index: 3;
+  }
+
+  .scroll-hint span {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: rgba(244,201,127,0.5);
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scroll-anim 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-anim {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ DIVIDER ============ */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 3rem 2rem;
+  }
+  .ornament-line {
+    flex: 1;
+    max-width: 200px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--deep-rose), transparent);
+  }
+  .ornament-sym {
+    color: var(--gold);
+    font-size: 1.3rem;
+  }
+
+  /* ============ MESSAGE SECTION ============ */
+  #message {
+    padding: 4rem 2rem 6rem;
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-label {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    font-size: 0.7rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+  }
+
+  .letter-wrapper {
+    position: relative;
+    padding: 3.5rem;
+    border: 1px solid rgba(232,160,191,0.15);
+    background: rgba(255,249,245,0.03);
+    backdrop-filter: blur(6px);
+  }
+
+  .letter-wrapper::before, .letter-wrapper::after {
+    content: '';
+    position: absolute;
+    width: 30px; height: 30px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.5;
+  }
+  .letter-wrapper::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .letter-wrapper::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+  .letter-text {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    line-height: 2;
+    color: rgba(255,249,245,0.88);
+    font-weight: 300;
+  }
+
+  .letter-text em {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  .letter-text strong {
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  .signature {
+    margin-top: 2.5rem;
+    font-size: 1rem;
+    color: rgba(255,249,245,0.4);
+    font-style: italic;
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+  }
+
+  /* ============ TRAITS SECTION ============ */
+  #traits {
+    padding: 4rem 2rem 6rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  #traits h2 {
+    text-align: center;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    color: var(--ivory);
+    margin-bottom: 3.5rem;
+    font-weight: 400;
+  }
+
+  .traits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .trait-card {
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(232,160,191,0.12);
+    background: rgba(255,255,255,0.02);
+    text-align: center;
+    transition: all 0.4s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .trait-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(200,24,91,0.12) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .trait-card:hover::before { opacity: 1; }
+  .trait-card:hover { border-color: rgba(232,160,191,0.35); transform: translateY(-5px); }
+
+  .trait-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .trait-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+
+  .trait-desc {
+    font-size: 0.95rem;
+    color: rgba(255,249,245,0.6);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ============ CANDLES / CAKE SECTION ============ */
+  #cake {
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+  }
+
+  #cake h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    color: var(--ivory);
+    margin-bottom: 3rem;
+    font-weight: 400;
+  }
+
+  .cake-scene {
+    position: relative;
+    display: inline-block;
+  }
+
+  .cake-svg {
+    width: min(340px, 80vw);
+    filter: drop-shadow(0 0 40px rgba(200,24,91,0.3));
+  }
+
+  .blow-btn {
+    margin-top: 2.5rem;
+    display: inline-block;
+    padding: 1rem 3rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .blow-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-101%);
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
+
+  .blow-btn:hover::before { transform: translateX(0); }
+  .blow-btn:hover { color: var(--dark); }
+
+  .wish-reveal {
+    margin-top: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-style: italic;
+    color: var(--rose);
+    opacity: 0;
+    transition: opacity 1s ease;
+    min-height: 3rem;
+  }
+
+  /* ============ INSTA / CLOSING ============ */
+  #closing {
+    padding: 5rem 2rem 8rem;
+    text-align: center;
+  }
+
+  .insta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem 2rem;
+    border: 1px solid rgba(232,160,191,0.3);
+    background: rgba(232,160,191,0.05);
+    color: var(--rose);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 3rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .insta-badge:hover {
+    background: rgba(232,160,191,0.12);
+    border-color: var(--rose);
+  }
+
+  .insta-badge svg { width: 18px; height: 18px; }
+
+  .closing-quote {
+    font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ivory);
+    max-width: 680px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+
+  .closing-quote span {
+    color: var(--gold);
+  }
+
+  .final-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold), var(--rose), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200%;
+    animation: shimmer 3s ease infinite;
+    margin-bottom: 0.5rem;
+  }
+
+  .final-date {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.4em;
+    font-size: 0.7rem;
+    color: rgba(244,201,127,0.45);
+    text-transform: uppercase;
+  }
+
+  /* ============ FLOATING PETALS ============ */
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    font-size: 1.2rem;
+    animation: petal-fall linear forwards;
+  }
+
+  @keyframes petal-fall {
+    0% { opacity: 0.9; transform: translateY(-20px) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+  }
+
+  /* ============ STARS ============ */
+  .star {
+    position: fixed;
+    width: 2px; height: 2px;
+    background: var(--ivory);
+    border-radius: 50%;
+    opacity: 0;
+    animation: twinkle ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 0.9; transform: scale(1.5); }
+  }
+
+  /* ============ RIPPLE ============ */
+  .ripple {
+    position: fixed;
+    border-radius: 50%;
+    border: 1px solid rgba(232,160,191,0.5);
+    pointer-events: none;
+    z-index: 5;
+    animation: ripple-out 0.8s ease forwards;
+  }
+
+  @keyframes ripple-out {
+    0% { width: 0; height: 0; opacity: 0.8; }
+    100% { width: 100px; height: 100px; opacity: 0; }
+  }
+
+  /* REVEAL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* FIREWORK burst */
+  .burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+  }
+  .burst-particle {
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    animation: burst-fly 1.2s ease forwards;
+  }
+  @keyframes burst-fly {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="eyebrow">A birthday to remember &nbsp;✦&nbsp; forever yours</p>
+    <h1 class="hero-title">
+      Happy Birthday
+      <span>Nazish</span>
+    </h1>
+    <p class="hero-subtitle">May this day bloom as beautifully as you do</p>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ORNAMENT -->
+<div class="ornament reveal">
+  <div class="ornament-line"></div>
+  <span class="ornament-sym">✦ ✿ ✦</span>
+  <div class="ornament-line"></div>
+</div>
+
+<!-- ============ MESSAGE ============ -->
+<section id="message">
+  <p class="section-label reveal">— A Letter For You —</p>
+  <div class="letter-wrapper reveal">
+    <p class="letter-text">
+      To <em>Nazish</em> — the one who speaks with intention, 
+      and listens with her whole soul.<br><br>
+      There is something rare about the way you carry yourself — 
+      <em>calm like still water, yet full of depth</em>. 
+      You think before you speak, and when you do, 
+      every word lands with warmth and meaning.<br><br>
+      Your positivity isn't loud — it's <strong>quiet and powerful</strong>, 
+      like sunlight slipping through curtains on a winter morning. 
+      It touches everything around you without demanding attention.<br><br>
+      On this day, the universe pauses to celebrate you — 
+      <em>the thoughtful, the gentle, the radiant one</em>. 
+      May your year ahead be filled with love that mirrors 
+      the love you so freely give the world.<br><br>
+      <strong>You deserve every beautiful thing.</strong>
+    </p>
+    <p class="signature">— written with love, just for you 🌸</p>
+  </div>
+</section>
+
+<!-- ORNAMENT -->
+<div class="ornament reveal">
+  <div class="ornament-line"></div>
+  <span class="ornament-sym">❧</span>
+  <div class="ornament-line"></div>
+</div>
+
+<!-- ============ TRAITS ============ -->
+<section id="traits">
+  <h2 class="reveal">The Soul of Nazish</h2>
+  <div class="traits-grid">
+    <div class="trait-card reveal">
+      <span class="trait-icon">🕊️</span>
+      <div class="trait-name">Calm Presence</div>
+      <p class="trait-desc">You are the peace in a noisy world — a stillness everyone around you craves and finds in your presence.</p>
+    </div>
+    <div class="trait-card reveal">
+      <span class="trait-icon">💭</span>
+      <div class="trait-name">Thoughtful Soul</div>
+      <p class="trait-desc">Every word you say carries weight because you've already considered its meaning. Wisdom wrapped in gentleness.</p>
+    </div>
+    <div class="trait-card reveal">
+      <span class="trait-icon">🌸</span>
+      <div class="trait-name">Radiant Positivity</div>
+      <p class="trait-desc">Your optimism isn't naive — it's a conscious choice, a gift you offer the world every single day.</p>
+    </div>
+    <div class="trait-card reveal">
+      <span class="trait-icon">✨</span>
+      <div class="trait-name">Inner Light</div>
+      <p class="trait-desc">There's a glow about you that no candle can replicate — it comes from how purely and deeply you care.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORNAMENT -->
+<div class="ornament reveal">
+  <div class="ornament-line"></div>
+  <span class="ornament-sym">✦ ✿ ✦</span>
+  <div class="ornament-line"></div>
+</div>
+
+<!-- ============ CAKE ============ -->
+<section id="cake">
+  <h2 class="reveal">Make a Wish, Nazish 🕯️</h2>
+  <div class="cake-scene reveal">
+    <svg class="cake-svg" viewBox="0 0 340 280" fill="none" xmlns="http://www.w3.org/2000/svg" id="cakeSvg">
+      <!-- Plate -->
+      <ellipse cx="170" cy="250" rx="130" ry="18" fill="#2d0a18" opacity="0.6"/>
+      <!-- Bottom tier -->
+      <rect x="60" y="190" width="220" height="60" rx="12" fill="#8B1A4A"/>
+      <rect x="60" y="190" width="220" height="15" rx="6" fill="#a82060"/>
+      <!-- Frosting drips bottom -->
+      <path d="M70 205 Q80 215 90 205 Q100 215 110 205 Q120 215 130 205 Q140 215 150 205 Q160 215 170 205 Q180 215 190 205 Q200 215 210 205 Q220 215 230 205 Q240 215 250 205 Q260 215 270 205" stroke="#fce4ec" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- Decorations bottom tier -->
+      <circle cx="100" cy="225" r="5" fill="#f4c97f"/>
+      <circle cx="140" cy="230" r="4" fill="#e8a0bf"/>
+      <circle cx="170" cy="222" r="5" fill="#f4c97f"/>
+      <circle cx="200" cy="230" r="4" fill="#e8a0bf"/>
+      <circle cx="240" cy="225" r="5" fill="#f4c97f"/>
+      <!-- Middle tier -->
+      <rect x="85" y="130" width="170" height="65" rx="10" fill="#a82060"/>
+      <rect x="85" y="130" width="170" height="14" rx="5" fill="#c2185b"/>
+      <!-- Frosting drips middle -->
+      <path d="M95 144 Q103 154 111 144 Q119 154 127 144 Q135 154 143 144 Q151 154 159 144 Q167 154 175 144 Q183 154 191 144 Q199 154 207 144 Q215 154 223 144 Q231 154 245 144" stroke="#fce4ec" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <!-- Roses on middle tier -->
+      <circle cx="130" cy="162" r="8" fill="#e8a0bf" opacity="0.8"/>
+      <circle cx="130" cy="162" r="5" fill="#c2185b" opacity="0.8"/>
+      <circle cx="170" cy="158" r="8" fill="#e8a0bf" opacity="0.8"/>
+      <circle cx="170" cy="158" r="5" fill="#c2185b" opacity="0.8"/>
+      <circle cx="210" cy="162" r="8" fill="#e8a0bf" opacity="0.8"/>
+      <circle cx="210" cy="162" r="5" fill="#c2185b" opacity="0.8"/>
+      <!-- Top tier -->
+      <rect x="112" y="80" width="116" height="55" rx="8" fill="#c2185b"/>
+      <rect x="112" y="80" width="116" height="12" rx="4" fill="#d81b60"/>
+      <!-- Frosting drips top -->
+      <path d="M120 92 Q127 100 134 92 Q141 100 148 92 Q155 100 162 92 Q169 100 176 92 Q183 100 190 92 Q197 100 204 92 Q211 100 218 92" stroke="#fce4ec" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <!-- "N" on top tier -->
+      <text x="170" y="115" text-anchor="middle" fill="#f4c97f" font-family="'Cinzel Decorative', serif" font-size="22" font-weight="700">N</text>
+      <!-- Candles -->
+      <g id="candles">
+        <!-- Candle 1 -->
+        <rect x="138" y="52" width="10" height="30" rx="3" fill="#f4c97f"/>
+        <rect x="138" y="52" width="10" height="8" rx="2" fill="#c9972b"/>
+        <g class="flame" id="f1">
+          <ellipse cx="143" cy="48" rx="5" ry="8" fill="#ff6b35" opacity="0.9">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1.1 1.15;0.9 1.05;1 1" dur="0.6s" repeatCount="indefinite" additive="sum"/>
+          </ellipse>
+          <ellipse cx="143" cy="50" rx="3" ry="5" fill="#ffd700"/>
+          <ellipse cx="143" cy="51" rx="1.5" ry="2.5" fill="#fff"/>
+        </g>
+        <!-- Candle 2 -->
+        <rect x="161" y="45" width="10" height="37" rx="3" fill="#e8a0bf"/>
+        <rect x="161" y="45" width="10" height="8" rx="2" fill="#c2185b"/>
+        <g class="flame" id="f2">
+          <ellipse cx="166" cy="41" rx="5" ry="8" fill="#ff6b35" opacity="0.9">
+            <animateTransform attributeName="transform" type="scale" values="1 1;0.9 1.2;1.1 0.9;1 1" dur="0.7s" repeatCount="indefinite" additive="sum"/>
+          </ellipse>
+          <ellipse cx="166" cy="43" rx="3" ry="5" fill="#ffd700"/>
+          <ellipse cx="166" cy="44" rx="1.5" ry="2.5" fill="#fff"/>
+        </g>
+        <!-- Candle 3 -->
+        <rect x="184" y="52" width="10" height="30" rx="3" fill="#f4c97f"/>
+        <rect x="184" y="52" width="10" height="8" rx="2" fill="#c9972b"/>
+        <g class="flame" id="f3">
+          <ellipse cx="189" cy="48" rx="5" ry="8" fill="#ff6b35" opacity="0.9">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1.15 0.9;0.95 1.1;1 1" dur="0.5s" repeatCount="indefinite" additive="sum"/>
+          </ellipse>
+          <ellipse cx="189" cy="50" rx="3" ry="5" fill="#ffd700"/>
+          <ellipse cx="189" cy="51" rx="1.5" ry="2.5" fill="#fff"/>
+        </g>
+      </g>
+      <!-- Stars around -->
+      <text x="50" y="90" fill="#f4c97f" font-size="14" opacity="0.6">✦</text>
+      <text x="280" y="110" fill="#e8a0bf" font-size="12" opacity="0.5">✦</text>
+      <text x="40" y="170" fill="#f4c97f" font-size="10" opacity="0.4">✿</text>
+      <text x="295" y="180" fill="#e8a0bf" font-size="10" opacity="0.4">✿</text>
+    </svg>
+  </div>
+  <br>
+  <button class="blow-btn" onclick="blowCandles()">🌬️ &nbsp; Blow out the candles</button>
+  <p class="wish-reveal" id="wishReveal">
+    🌸 &nbsp; May every wish your heart has whispered quietly to itself — come true this year. &nbsp; 🌸
+  </p>
+</section>
+
+<!-- ORNAMENT -->
+<div class="ornament reveal">
+  <div class="ornament-line"></div>
+  <span class="ornament-sym">❧</span>
+  <div class="ornament-line"></div>
+</div>
+
+<!-- ============ CLOSING ============ -->
+<section id="closing" class="reveal">
+  <a class="insta-badge" href="https://instagram.com/slayish3" target="_blank">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+    @slayish3
+  </a>
+  <p class="closing-quote">
+    "The world is brighter because <span>you</span> are in it —
+    keep glowing, keep growing."
+  </p>
+  <div class="final-name">Nazish</div>
+  <p class="final-date">✦ &nbsp; Birthday Edition &nbsp; ✦ &nbsp; 2026 &nbsp; ✦</p>
+</section>
+
+<script>
+// =========== CURSOR ===========
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+let mx = 0, my = 0, tx = 0, ty = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx - 6 + 'px';
+  cursor.style.top = my - 6 + 'px';
+});
+
+setInterval(() => {
+  tx += (mx - tx) * 0.15;
+  ty += (my - ty) * 0.15;
+  trail.style.left = tx - 14 + 'px';
+  trail.style.top = ty - 14 + 'px';
+}, 16);
+
+// =========== RIPPLE ON CLICK ===========
+document.addEventListener('click', e => {
+  const r = document.createElement('div');
+  r.className = 'ripple';
+  r.style.left = e.clientX - 50 + 'px';
+  r.style.top = e.clientY - 50 + 'px';
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 900);
+  spawnBurst(e.clientX, e.clientY);
+});
+
+// =========== FIREWORK BURST ===========
+function spawnBurst(x, y) {
+  const colors = ['#f4c97f','#e8a0bf','#c2185b','#fce4ec','#fff9f5'];
+  const wrap = document.createElement('div');
+  wrap.className = 'burst';
+  wrap.style.left = x + 'px';
+  wrap.style.top = y + 'px';
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'burst-particle';
+    const angle = (i / 12) * 2 * Math.PI;
+    const dist = 40 + Math.random() * 40;
+    p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+    p.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+    p.style.background = colors[i % colors.length];
+    p.style.left = '-3px'; p.style.top = '-3px';
+    p.style.animationDelay = Math.random() * 0.1 + 's';
+    wrap.appendChild(p);
+  }
+  document.body.appendChild(wrap);
+  setTimeout(() => wrap.remove(), 1500);
+}
+
+// =========== CANVAS PARTICLES ===========
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width = innerWidth; canvas.height = innerHeight; });
+
+const particles = [];
+const colors = ['#e8a0bf','#f4c97f','#fce4ec','#c2185b','#fff9f5'];
+
+function Particle() {
+  this.x = Math.random() * canvas.width;
+  this.y = Math.random() * canvas.height;
+  this.vx = (Math.random() - 0.5) * 0.3;
+  this.vy = (Math.random() - 0.5) * 0.3;
+  this.r = Math.random() * 1.5 + 0.5;
+  this.color = colors[Math.floor(Math.random() * colors.length)];
+  this.alpha = Math.random() * 0.6 + 0.1;
+  this.pulse = Math.random() * Math.PI * 2;
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.pulse += 0.02;
+    p.alpha = 0.3 + Math.sin(p.pulse) * 0.3;
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.alpha;
+    ctx.fill();
+  });
+  // Draw connections
+  ctx.globalAlpha = 1;
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 80) {
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(232,160,191,' + (1 - dist / 80) * 0.08 + ')';
+        ctx.lineWidth = 0.5;
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// =========== STARS ===========
+for (let i = 0; i < 60; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.top = Math.random() * 100 + 'vh';
+  s.style.animationDuration = (1.5 + Math.random() * 3) + 's';
+  s.style.animationDelay = (Math.random() * 4) + 's';
+  document.body.appendChild(s);
+}
+
+// =========== FALLING PETALS ===========
+const petalEmojis = ['🌸', '🌹', '✿', '🌺', '💮'];
+function spawnPetal() {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.top = '-40px';
+  p.style.animationDuration = (5 + Math.random() * 6) + 's';
+  p.style.fontSize = (0.8 + Math.random() * 1) + 'rem';
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), 12000);
+}
+setInterval(spawnPetal, 1200);
+
+// =========== SCROLL REVEAL ===========
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+reveals.forEach(r => observer.observe(r));
+
+// =========== BLOW CANDLES ===========
+let blown = false;
+function blowCandles() {
+  if (blown) return;
+  blown = true;
+  const flames = document.querySelectorAll('.flame');
+  flames.forEach((f, i) => {
+    setTimeout(() => {
+      f.style.transition = 'opacity 0.3s ease';
+      f.style.opacity = '0';
+    }, i * 200);
+  });
+
+  // Firework celebration
+  setTimeout(() => {
+    for (let i = 0; i < 8; i++) {
+      setTimeout(() => {
+        spawnBurst(
+          150 + Math.random() * (window.innerWidth - 300),
+          100 + Math.random() * (window.innerHeight - 300)
+        );
+      }, i * 150);
+    }
+    // Show wish
+    const wr = document.getElementById('wishReveal');
+    wr.style.opacity = '1';
+    // Spawn lots of petals
+    for (let i = 0; i < 20; i++) {
+      setTimeout(spawnPetal, i * 100);
+    }
+  }, 700);
+
+  document.querySelector('.blow-btn').textContent = '🌸  Wish Made!';
+  document.querySelector('.blow-btn').style.cursor = 'default';
+}
+
+// =========== TYPING EFFECT for hero subtitle (subtle) ===========
+const heroSub = document.querySelector('.hero-subtitle');
+const text = heroSub.textContent;
+heroSub.textContent = '';
+let ti = 0;
+setTimeout(() => {
+  const typer = setInterval(() => {
+    heroSub.textContent += text[ti++];
+    if (ti >= text.length) clearInterval(typer);
+  }, 45);
+}, 1600);
+
+// =========== CAKE CANDLE FLICKER on hover ===========
+document.querySelector('.cake-scene').addEventListener('mousemove', () => {
+  document.querySelectorAll('.flame').forEach(f => {
+    f.style.transform = `rotate(${(Math.random() - 0.5) * 10}deg)`;
+  });
+});
+</script>
+
+</body>
+</html>
